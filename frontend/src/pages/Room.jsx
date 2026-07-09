@@ -41,6 +41,14 @@ const Room = () => {
   } = useWebRTC(roomId, user);
 
   useEffect(() => {
+    // Enable Background Mode for Capacitor Mobile Apps
+    if (window.cordova && window.cordova.plugins && window.cordova.plugins.backgroundMode) {
+      window.cordova.plugins.backgroundMode.enable();
+      window.cordova.plugins.backgroundMode.on('activate', function() {
+         window.cordova.plugins.backgroundMode.disableWebViewOptimizations(); 
+      });
+    }
+
     const fetchRoom = async () => {
       try {
         const res = await axios.get(`${API_URL}/${roomId}`);
@@ -53,6 +61,12 @@ const Room = () => {
       }
     };
     fetchRoom();
+
+    return () => {
+      if (window.cordova && window.cordova.plugins && window.cordova.plugins.backgroundMode) {
+        window.cordova.plugins.backgroundMode.disable();
+      }
+    };
   }, [roomId]);
 
   const handleSendMessage = (e) => {
