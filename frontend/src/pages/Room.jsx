@@ -5,7 +5,7 @@ import useWebRTC from '../hooks/useWebRTC';
 import axios from 'axios';
 import { Mic, MicOff, LogOut, Send, Users, ShieldAlert, PhoneOff } from 'lucide-react';
 
-const API_URL = 'http://localhost:5000/api/rooms';
+const API_URL = `${import.meta.env.VITE_BACKEND_URL || 'https://chatroom-3d5h.onrender.com'}/api/rooms`;
 
 const AudioRenderer = ({ stream }) => {
   const audioRef = useRef();

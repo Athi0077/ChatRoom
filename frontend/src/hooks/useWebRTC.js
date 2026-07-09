@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { io } from 'socket.io-client';
 
-const SOCKET_SERVER_URL = 'http://localhost:5000';
+const SOCKET_SERVER_URL = import.meta.env.VITE_BACKEND_URL || 'https://chatroom-3d5h.onrender.com';
 
 const useWebRTC = (roomId, user) => {
   const [participants, setParticipants] = useState([]);

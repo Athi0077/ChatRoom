@@ -4,7 +4,7 @@ import useAuthStore from '../store/useAuthStore';
 import axios from 'axios';
 import { Plus, Hash, LogOut, Copy, Check } from 'lucide-react';
 
-const API_URL = 'http://localhost:5000/api/rooms';
+const API_URL = `${import.meta.env.VITE_BACKEND_URL || 'https://chatroom-3d5h.onrender.com'}/api/rooms`;
 
 const Home = () => {
   const { user, logout } = useAuthStore();
